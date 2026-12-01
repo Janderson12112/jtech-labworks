@@ -546,6 +546,103 @@
       .cred-item { border-bottom: 1px solid var(--border); }
       section { padding: 3rem 1.25rem; }
     }
+    /* ── REFRESH (Nov 2026): readability ── */
+    :root { --text: #d4dbe3; --text-dim: #9aa6b2; }
+    body { font-size: 17px; }
+    body::before { content: none; }                 /* scanlines off */
+
+    header img { height: 58px; image-rendering: auto; }
+    nav a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.98rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: var(--text);
+    }
+    nav a:hover { color: var(--blue); text-shadow: none; }
+
+    .hero .tagline {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+    .hero p { font-size: 1.08rem; }
+    .nationwide-badge { font-size: 0.88rem; }
+
+    .btn {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      padding: 12px 22px;
+    }
+
+    .cred-item span { font-size: 0.86rem; }
+    .problem-item { font-size: 1rem; }
+    .cap-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+    }
+    .cap-name { font-size: 1.02rem; }
+    .equip-item { font-size: 0.95rem; display: block; }
+    .equip-dot { display: inline-block; vertical-align: middle; margin-right: 8px; }
+    .scope-caption { font-size: 0.9rem; }
+
+    .step h3 {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+    .step p { font-size: 0.95rem; }
+
+    summary {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    summary::before { color: var(--blue); }
+    details p { font-size: 0.95rem; }
+
+    .about-inner { font-size: 1rem; }
+    footer { font-size: 0.9rem; }
+    footer .contact-line a { color: var(--text); }
+
+    .hero { max-width: none; }                     /* hero background spans full width */
+
+    /* bench images: two across on wider screens */
+    .scope-grid { display: block; }
+    @media (min-width: 900px) {
+      .scope-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .scope-grid .scope-wrap { margin-bottom: 0; display: flex; flex-direction: column; }
+      .scope-grid .scope-wrap img {
+        height: 300px;
+        max-height: none;
+        object-fit: contain;
+        background: #000;
+      }
+      .scope-grid .scope-caption { flex: 1; }
+    }
+
+    .quote-highlight { color: #fff; font-weight: 600; }
+
+    /* phones: smaller header that scrolls away */
+    @media (max-width: 600px) {
+      header { position: static; padding: 0.9rem 1rem; }
+      header img { height: 44px; }
+      nav { margin-top: 0.4rem; }
+      nav a { margin: 0 0.6rem; font-size: 0.92rem; }
+    }
+
   </style>
    <script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");
 o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,
@@ -556,7 +653,7 @@ document.head.appendChild(o)}initApollo();</script>
 
 <body>
   <header>
-    <img src="logo1.png" alt="J-Tech LabWorks Logo"/>
+    <img src="logo-header.png" alt="J-Tech LabWorks Logo"/>
     <nav>
       <a href="#services">Services</a>
       <a href="#equipment">Lab</a>
@@ -631,7 +728,7 @@ document.head.appendChild(o)}initApollo();</script>
 
   <section id="services">
     <h2>Capabilities</h2>
-    <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.5rem;">
+    <p style="color:var(--text-dim); font-size:1rem; margin-bottom:1.5rem;">
       Practical, hands-on lab support for hardware teams at any stage. Clear answers, documented results, and a path forward.
     </p>
     <div class="cap-grid">
@@ -703,7 +800,7 @@ document.head.appendChild(o)}initApollo();</script>
 
   <section id="equipment">
     <h2>Lab Instrumentation</h2>
-    <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.5rem;">
+    <p style="color:var(--text-dim); font-size:1rem; margin-bottom:1.5rem;">
       A fully equipped investigation and validation lab. Not a soldering table.
     </p>
     <div class="equip-grid">
@@ -728,24 +825,26 @@ document.head.appendChild(o)}initApollo();</script>
 
   <section id="examples">
     <h2>Signal Capture Examples</h2>
-    <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.5rem;">
+    <p style="color:var(--text-dim); font-size:1rem; margin-bottom:1.5rem;">
       The same approach on every project: capture the signals, correlate behavior, remove the guesswork.
     </p>
-    <div class="scope-wrap">
-      <img src="thermal1.jpg" alt="Thermal camera image showing 104.1 degree hot spot on PCB during failure analysis">
-      <div class="scope-caption">Thermal scan identifying a 152.8°C hot spot on a board with no visible failure — component identified, root cause confirmed</div>
-    </div>
-    <div class="scope-wrap">
-      <img src="burnt-component.jpg" alt="Close-up of burnt component identified during visual inspection">
-      <div class="scope-caption">Burnt component identified during visual inspection — part of a multi-step failure analysis including thermal imaging and signal capture</div>
-    </div>
-    <div class="scope-wrap">
-      <img src="switch timing.png" alt="Oscilloscope capture showing hall sensor input and speaker output timing">
-      <div class="scope-caption">Hall sensor input vs speaker output — measured system response delay &approx; 976 ms</div>
-    </div>
-    <div class="scope-wrap">
-      <img src="TFT1png.png" alt="SPI communication capture showing SCK, MOSI, CS, and DC signals">
-      <div class="scope-caption">SPI display communication — SCK, MOSI, CS, DC signals during display update (~400 µs)</div>
+    <div class="scope-grid">
+      <div class="scope-wrap">
+        <img src="thermal1.jpg" alt="Thermal camera image showing 104.1 degree hot spot on PCB during failure analysis">
+        <div class="scope-caption">Thermal scan identifying a 152.8°C hot spot on a board with no visible failure — component identified, root cause confirmed</div>
+      </div>
+      <div class="scope-wrap">
+        <img src="burnt-component.jpg" alt="Close-up of burnt component identified during visual inspection">
+        <div class="scope-caption">Burnt component identified during visual inspection — part of a multi-step failure analysis including thermal imaging and signal capture</div>
+      </div>
+      <div class="scope-wrap">
+        <img src="switch timing.png" alt="Oscilloscope capture showing hall sensor input and speaker output timing">
+        <div class="scope-caption">Hall sensor input vs speaker output — measured system response delay &approx; 976 ms</div>
+      </div>
+      <div class="scope-wrap">
+        <img src="TFT1png.png" alt="SPI communication capture showing SCK, MOSI, CS, and DC signals">
+        <div class="scope-caption">SPI display communication — SCK, MOSI, CS, DC signals during display update (~400 µs)</div>
+      </div>
     </div>
   </section>
 
@@ -801,12 +900,12 @@ document.head.appendChild(o)}initApollo();</script>
     <div style="background:var(--bg3); border:1px solid var(--border); border-left: 3px solid var(--blue); border-radius:8px; padding:2rem; position:relative;">
       <div style="font-size:3rem; color:var(--blue); opacity:0.2; position:absolute; top:1rem; left:1.5rem; font-family:Georgia,serif; line-height:1;">&ldquo;</div>
       <p style="font-size:1rem; color:var(--text); line-height:1.8; margin:0 0 1.5rem; padding-left:1rem;">
-        Jerry was a critical contributor during my time at Sleep Number, working in the R&amp;D department. His attention to detail with test fixtures, ability to quickly assemble and bring up PCBAs, and troubleshoot PCBs in the prototype phase through to production was essential for the launch of the Climate 360 platform. He efficiently managed tasks from the pipeline project, while supporting all team members with various R&amp;D efforts with respect to troubleshooting, re-work of first run boards, and validation. Jerry's impact on the team and the pipeline project was a significant factor toward meeting the expected launch date of the platform and ensuring a smooth production run. I wholeheartedly recommend Jerry to any organization looking to streamline their design validation process, provide experience-rooted input for manufacturing, and general troubleshooting support through all phases of a product design.
+        Jerry was a critical contributor during my time at Sleep Number, working in the R&amp;D department. His attention to detail with test fixtures, ability to quickly assemble and bring up PCBAs, and troubleshoot PCBs in the prototype phase through to production was essential for the launch of the Climate 360 platform. He efficiently managed tasks from the pipeline project, while supporting all team members with various R&amp;D efforts with respect to troubleshooting, re-work of first run boards, and validation. Jerry's impact on the team and the pipeline project was a significant factor toward meeting the expected launch date of the platform and ensuring a smooth production run. <span class="quote-highlight">I wholeheartedly recommend Jerry to any organization looking to streamline their design validation process, provide experience-rooted input for manufacturing, and general troubleshooting support through all phases of a product design.</span>
       </p>
       <div style="display:flex; align-items:center; gap:12px; padding-left:1rem;">
         <div>
-          <div style="font-family:'Orbitron',sans-serif; font-size:0.8rem; color:#fff; font-weight:600;">Jacob W.</div>
-          <div style="font-size:0.78rem; color:var(--text-dim);">Electrical Engineer</div>
+          <div style="font-family:'Orbitron',sans-serif; font-size:0.9rem; color:#fff; font-weight:600;">Jacob W.</div>
+          <div style="font-size:0.88rem; color:var(--text-dim);">Electrical Engineer</div>
         </div>
       </div>
     </div>
@@ -833,7 +932,7 @@ document.head.appendChild(o)}initApollo();</script>
 
   <section id="contact">
     <h2>Contact</h2>
-    <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.5rem;">
+    <p style="color:var(--text-dim); font-size:1rem; margin-bottom:1.5rem;">
       Reach out with a quick description of what you're working on. No commitment required.
     </p>
     <p style="margin-bottom:1.5rem;">
@@ -850,7 +949,7 @@ document.head.appendChild(o)}initApollo();</script>
       style="height:560px;width:100%;border:none;"
       src="https://forms.zohopublic.com/jandersonjtechl1/form/Jtechcontact/formperma/v1rXdI9M3C0pYvaH3_oLJiUUxwU3YOiJ0aeAENTI2gQ">
     </iframe>
-    <p style="margin-top:1rem; font-size:0.9rem; color:var(--text-dim);">
+    <p style="margin-top:1rem; font-size:1rem; color:var(--text-dim);">
       Or email directly:
       <a href="mailto:janderson@jtechlabworks.com?subject=J-Tech%20Contact%20Request"
          style="color:var(--blue);">
@@ -889,7 +988,7 @@ document.head.appendChild(o)}initApollo();</script>
     <a href="/jtech-labworks-capabilities-onepager.pdf?utm_source=website&utm_medium=footer&utm_campaign=homepage"
        target="_blank" rel="noopener">Capabilities (PDF)</a>
     &nbsp;&middot;&nbsp;
-    <<span style="color:#333;">janderson@jtechlabworks.com &nbsp;|&nbsp; 612-227-0195</span>
+    <span class="contact-line"><a href="mailto:janderson@jtechlabworks.com">janderson@jtechlabworks.com</a> &nbsp;|&nbsp; <a href="tel:+16122270195">612-227-0195</a></span>
   </footer>
 
 </body>
