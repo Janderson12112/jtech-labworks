@@ -504,7 +504,15 @@
     /* ── CONTACT ── */
     #contact { text-align: center; }
     #contact h2 { justify-content: center; }
-    #contact h2::after { display: none; }
+    #contact h2 { flex-direction: column; gap: 10px; }
+    #contact h2::before { display: none; }
+    #contact h2::after {
+      flex: none;
+      width: 48px;
+      height: 2px;
+      background: var(--blue);
+      box-shadow: 0 0 8px var(--blue);
+    }
 
     /* ── FOOTER ── */
     footer {
