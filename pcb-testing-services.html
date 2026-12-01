@@ -24,7 +24,7 @@
   <meta name="description" content="Professional PCB testing services from a contract electronics lab. Bring-up, functional validation, failure analysis, signal integrity, and embedded debug. Ship-in model, nationwide. Fast turnaround.">
   <meta name="keywords" content="pcb testing services, pcb test service, pcb bring-up testing, pcb functional test, pcb failure analysis, contract electronics lab, pcb validation, pcb testing lab"/>
   <meta name="author" content="J-TECH LABWORKS"/>
-  <title>PCB Testing Services | J-Tech LabWorks — Contract Electronics Lab</title>
+  <title>PCB Testing Services | J-Tech LabWorks | Contract Electronics Lab</title>
   <link rel="canonical" href="https://jtechlabworks.com/pcb-testing-services.html">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
@@ -249,23 +249,17 @@
       letter-spacing: 0.15em;
       text-transform: uppercase;
       margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      display: block;
     }
-    h2::before {
-      content: '';
-      display: inline-block;
-      width: 3px;
-      height: 1em;
-      background: var(--blue);
-      box-shadow: 0 0 8px var(--blue);
-    }
+    h2::before { content: none; }
     h2::after {
       content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, var(--border), transparent);
+      display: block;
+      width: 48px;
+      height: 2px;
+      margin-top: 10px;
+      background: var(--blue);
+      box-shadow: 0 0 8px var(--blue);
     }
 
     .problems-grid {
@@ -477,6 +471,105 @@
       .cred-item { border-bottom: 1px solid var(--border); }
       section { padding: 3rem 1.25rem; }
     }
+    /* ── REFRESH (Nov 2026): readability ── */
+    :root { --text: #d4dbe3; --text-dim: #9aa6b2; }
+    body { font-size: 17px; }
+    body::before { content: none; }                 /* scanlines off */
+
+    header img { height: 58px; image-rendering: auto; }
+    nav a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.98rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: var(--text);
+    }
+    nav a:hover { color: var(--blue); text-shadow: none; }
+
+    .hero .tagline {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+    .hero p { font-size: 1.08rem; }
+    .nationwide-badge { font-size: 0.88rem; }
+
+    .btn {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      padding: 12px 22px;
+    }
+
+    .cred-item span { font-size: 0.86rem; }
+    .problem-item { font-size: 1rem; }
+    .cap-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+    }
+    .cap-name { font-size: 1.02rem; }
+    .equip-item { font-size: 0.95rem; display: block; }
+    .equip-dot { display: inline-block; vertical-align: middle; margin-right: 8px; }
+    .scope-caption { font-size: 0.9rem; }
+
+    .step h3 {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+    .step p { font-size: 0.95rem; }
+
+    summary {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    summary::before { color: var(--blue); }
+    details p { font-size: 0.95rem; }
+
+    .about-inner { font-size: 1rem; }
+    footer { font-size: 0.9rem; }
+    footer .contact-line a { color: var(--text); }
+
+    .hero { max-width: none; }                     /* hero background spans full width */
+
+    /* bench images: two across on wider screens */
+    .scope-grid { display: block; }
+    @media (min-width: 900px) {
+      .scope-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .scope-grid .scope-wrap { margin-bottom: 0; display: flex; flex-direction: column; }
+      .scope-grid .scope-wrap img {
+        height: 300px;
+        max-height: none;
+        object-fit: contain;
+        background: #000;
+      }
+      .scope-grid .scope-caption { flex: 1; }
+    }
+
+    .quote-highlight { color: #fff; font-weight: 600; }
+
+    /* phones: smaller header that scrolls away */
+    @media (max-width: 600px) {
+      header { position: static; padding: 0.9rem 1rem; }
+      header img { height: 44px; }
+      nav { margin-top: 0.4rem; }
+      nav a { margin: 0 0.6rem; font-size: 0.92rem; }
+    }
+
+    #contact h2::after { margin-left: auto; margin-right: auto; }
+    .pricing-row .label, .pricing-row .amount { font-size: 1rem; }
   </style>
 </head>
 
@@ -484,12 +577,13 @@
 
   <header>
     <a href="https://jtechlabworks.com">
-      <img src="https://www.jtechlabworks.com/logo1.png" alt="J-Tech LabWorks Logo"/>
+      <img src="/logo-header.png" alt="J-Tech LabWorks Logo"/>
     </a>
     <nav>
       <a href="https://jtechlabworks.com/#services">Services</a>
       <a href="https://jtechlabworks.com/#equipment">Lab</a>
       <a href="https://jtechlabworks.com/#about">About</a>
+      <a href="/ship-a-board.html">Ship a Board</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -514,7 +608,7 @@
     <div class="cred-item"><strong>Medical Device</strong><span>Regulated product background</span></div>
     <div class="cred-item"><strong>Active R&amp;D</strong><span>Current contract lab work</span></div>
     <div class="cred-item"><strong>Nationwide</strong><span>Ship-in, any state</span></div>
-    <div class="cred-item"><strong>1&ndash;3 Days</strong><span>Typical turnaround</span></div>
+    <div class="cred-item"><strong>1 to 3 Days</strong><span>Typical turnaround</span></div>
   </div>
 
   <div class="divider"></div>
@@ -671,8 +765,8 @@
       <div class="pricing-row"><span class="label">Bench and lab work</span><span class="amount">$120/hr</span></div>
       <div class="pricing-row"><span class="label">Advanced troubleshooting and failure analysis</span><span class="amount">$160/hr</span></div>
       <div class="pricing-row"><span class="label">Minimum engagement</span><span class="amount">$500</span></div>
-      <div class="pricing-row"><span class="label">Rush service — next business day</span><span class="amount">+40%</span></div>
-      <div class="pricing-row"><span class="label">Rush service — same day</span><span class="amount">+75%</span></div>
+      <div class="pricing-row"><span class="label">Rush service, next business day</span><span class="amount">+40%</span></div>
+      <div class="pricing-row"><span class="label">Rush service, same day</span><span class="amount">+75%</span></div>
       <div class="pricing-row"><span class="label">Materials</span><span class="amount">Cost + 10%</span></div>
     </div>
     <p class="pricing-note">1-hour minimum, 0.5-hour increments. 50% deposit required for first-time customers or quotes over $1,000.</p>
@@ -688,11 +782,11 @@
     </details>
     <details>
       <summary>How does the ship-in model work?</summary>
-      <p>You ship the hardware along with relevant documentation — schematics, complaint description, or test procedure for validation work. We perform the hands-on work and return results with clear documentation and photos.</p>
+      <p>You ship the hardware along with relevant documentation: schematics, complaint description, or test procedure for validation work. We perform the hands-on work and return results with clear documentation and photos.</p>
     </details>
     <details>
       <summary>Do you take small or rush jobs?</summary>
-      <p>Yes — most small projects are completed in 1–3 business days. We'll confirm scope and timeline up front.</p>
+      <p>Yes. Most small projects are completed in 1 to 3 business days. We'll confirm scope and timeline up front.</p>
     </details>
     <details>
       <summary>Will you sign an NDA?</summary>
@@ -764,7 +858,7 @@
   </script>
 
   <footer>
-    &copy; 2026 J-TECH LABWORKS — All Rights Reserved &nbsp;&middot;&nbsp;
+    &copy; 2026 J-TECH LABWORKS | All Rights Reserved &nbsp;&middot;&nbsp;
     <a href="https://jtechlabworks.com">jtechlabworks.com</a>
     &nbsp;&middot;&nbsp;
     <a href="mailto:janderson@jtechlabworks.com">janderson@jtechlabworks.com</a>
