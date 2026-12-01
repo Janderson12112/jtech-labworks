@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>
+    if (location.hostname.includes('github.io')) {
+      location.replace('https://jtechlabworks.com' + location.pathname + location.search + location.hash);
+    }
+  </script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EGLNVHR7ED"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-EGLNVHR7ED', { anonymize_ip: true });
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('a[href^="mailto:"]').forEach(el => {
+        el.addEventListener('click', () => gtag('event', 'contact_email_click'));
+      });
+    });
+  </script>
+
+  <link rel="icon" href="/logo1.png">
+  <link rel="apple-touch-icon" href="/logo1.png">
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="How to ship a board to J-Tech LabWorks. UPS only, to a UPS Access Point, after your quote is approved.">
+  <title>How to Ship Us a Board | J-Tech LabWorks</title>
+  <link rel="canonical" href="https://jtechlabworks.com/ship-a-board.html">
+  <meta name="robots" content="index,follow">
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --blue: #00aaff;
+      --blue-dim: rgba(0,170,255,0.15);
+      --blue-faint: rgba(0,170,255,0.05);
+      --bg: #080a0d;
+      --bg2: #0d1117;
+      --bg3: #0f1318;
+      --border: rgba(0,170,255,0.12);
+      --text: #c9d1d9;
+      --text-dim: #6e7681;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Share Tech Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── SCANLINE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── CIRCUIT GRID BACKGROUND ── */
+    .circuit-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image:
+        linear-gradient(var(--blue) 1px, transparent 1px),
+        linear-gradient(90deg, var(--blue) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: rgba(8,10,13,0.95);
+      backdrop-filter: blur(10px);
+      padding: 1.25rem 2rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+    header img { height: 70px; image-rendering: crisp-edges; }
+    nav { margin-top: 0.75rem; }
+    nav a {
+      margin: 0 1.25rem;
+      color: var(--blue);
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+    nav a:hover {
+      color: #fff;
+      text-shadow: 0 0 12px var(--blue);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+      background: var(--bg2);
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+      line-height: 1.15;
+      text-shadow: 0 0 40px rgba(0,170,255,0.3);
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero h1 span { color: var(--blue); }
+
+    .hero .tagline {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--blue);
+      margin-top: 1rem;
+      text-transform: uppercase;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: var(--text-dim);
+      max-width: 700px;
+      margin: 1.25rem auto 0;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .nationwide-badge {
+      display: inline-block;
+      background: var(--blue-dim);
+      border: 1px solid rgba(0,170,255,0.3);
+      color: var(--blue);
+      font-size: 0.78rem;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-top: 1.25rem;
+      letter-spacing: 0.08em;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .cta {
+      margin-top: 2rem;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn--solid {
+      background: var(--blue);
+      color: #000;
+    }
+    .btn--solid:hover {
+      background: #33bbff;
+      box-shadow: 0 0 20px rgba(0,170,255,0.5);
+    }
+    .btn--ghost {
+      background: transparent;
+      color: var(--blue);
+      border: 1px solid var(--blue);
+    }
+    .btn--ghost:hover {
+      background: var(--blue-dim);
+      box-shadow: 0 0 15px rgba(0,170,255,0.2);
+    }
+
+    /* ── CREDIBILITY BAR ── */
+    .cred-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg3);
+    }
+    .cred-item {
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .cred-item:last-child { border-right: none; }
+    .cred-item:hover { background: var(--blue-faint); }
+    .cred-item strong {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      color: var(--blue);
+      margin-bottom: 0.3rem;
+    }
+    .cred-item span { font-size: 0.75rem; color: var(--text-dim); }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: var(--blue);
+      box-shadow: 0 0 8px var(--blue);
+    }
+    h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    /* ── PROBLEMS GRID ── */
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .problem-item {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: 4px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .problem-item:hover {
+      background: var(--blue-faint);
+      border-left-color: #33bbff;
+    }
+    .problem-item::before {
+      content: '> ';
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    /* ── CAPABILITIES ── */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .cap-item {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .cap-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--blue), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .cap-item:hover::before { transform: scaleX(1); }
+    .cap-item:hover { background: var(--blue-faint); border-color: rgba(0,170,255,0.3); }
+    .cap-item a { color: var(--blue); text-decoration: none; }
+    .cap-item a:hover { text-decoration: underline; }
+    .cap-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .cap-name { font-size: 0.95rem; color: #fff; }
+
+    /* ── EQUIPMENT SECTION ── */
+    .equip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .equip-item {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s;
+    }
+    .equip-item:hover { background: var(--blue-faint); }
+    .equip-dot {
+      width: 6px; height: 6px;
+      background: var(--blue);
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px var(--blue);
+    }
+
+    /* ── SCOPE IMAGES ── */
+    .scope-wrap {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .scope-wrap img { width: 100%; max-height: 500px; object-fit: cover; object-position: center; display: block; }
+    .scope-caption {
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+      font-family: 'Share Tech Mono', monospace;
+    }
+    .scope-caption::before { content: '// '; color: var(--blue); }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .step {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      position: relative;
+    }
+    .step-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--blue);
+      opacity: 0.25;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .step h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      color: #fff;
+      margin: 0 0 0.5rem;
+      letter-spacing: 0.05em;
+    }
+    .step p { font-size: 0.85rem; color: var(--text-dim); margin: 0; }
+
+    /* ── FAQ ── */
+    details {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 8px 0;
+      transition: background 0.2s;
+    }
+    details:hover { background: var(--blue-faint); }
+    details[open] { border-color: rgba(0,170,255,0.3); }
+    summary {
+      cursor: pointer;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: 0.05em;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    summary::before { content: '[+]'; color: var(--blue); font-family: 'Share Tech Mono', monospace; }
+    details[open] summary::before { content: '[-]'; }
+    details p { margin: 12px 0 0; font-size: 0.9rem; color: var(--text-dim); }
+
+    /* ── ABOUT ── */
+    .about-inner {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      font-size: 0.95rem;
+    }
+    .about-inner p { margin: 0 0 1rem; color: var(--text-dim); }
+    .about-inner p:last-child { margin: 0; }
+    .about-inner strong { color: #fff; }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    #contact h2 { justify-content: center; }
+    #contact h2::after { display: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── PULSE DOT ── */
+    .pulse {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: #00ff88;
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 6px #00ff88;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 4rem 1.25rem 3rem; }
+      .cta { flex-direction: column; align-items: center; }
+      .cred-bar { grid-template-columns: repeat(2, 1fr); }
+      .cred-item { border-bottom: 1px solid var(--border); }
+      section { padding: 3rem 1.25rem; }
+    }
+
+    /* ── SHIP PAGE ── */
+    .address {
+      display: inline-block;
+      background: var(--bg3);
+      border: 1px solid var(--blue);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      color: #fff;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 0.5rem 0 1rem;
+    }
+    .copy-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--blue);
+      border: 1px solid var(--blue);
+      border-radius: 4px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--blue-dim); }
+    .notice {
+      background: rgba(255,170,0,0.07);
+      border: 1px solid rgba(255,170,0,0.3);
+      border-left: 3px solid #ffaa00;
+      border-radius: 4px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    .notice strong { color: #ffcc55; }
+    .plain-list { padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-dim); }
+    .plain-list li { margin: 0.3rem 0; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a href="/"><img src="logo1.png" alt="J-Tech LabWorks Logo"/></a>
+    <nav>
+      <a href="/#services">Services</a>
+      <a href="/#equipment">Lab</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="circuit-bg"></div>
+    <h1>How to Ship<br><span>Us a Board</span></h1>
+    <p>Four steps. Please read them all before you send anything.</p>
+  </section>
+
+  <section>
+    <div class="notice">
+      <strong>Please wait for an approved quote before shipping.</strong>
+      Boards that arrive without a quote may sit until scope is agreed.
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Get Your Quote Approved</h3>
+        <p>Send a short description, photos and any design files. You'll get a quote back. Ship once it's approved and any deposit is paid.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Pack It Right</h3>
+        <p>Antistatic bag, padding on all sides, sturdy box. Add a note with your name, company, quote number and the serial or ID of each board.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Ship UPS Only</h3>
+        <p>Ship to the address below. It's a UPS Access Point that holds packages for pickup, so other carriers can't deliver there.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Email the Tracking Number</h3>
+        <p>Send it to <a href="mailto:janderson@jtechlabworks.com?subject=Tracking%20number" style="color:var(--blue);">janderson@jtechlabworks.com</a> so the package gets picked up as soon as it lands.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <h2>Ship To</h2>
+    <p style="color:var(--text-dim); font-size:0.9rem;">Use this address exactly as written, including the "attn" and "c/o" lines.</p>
+    <div class="address" id="ship-address">
+      J-Tech LabWorks, attn: Jerry Anderson<br>
+      c/o The UPS Store (UPS Access Point U09328843)<br>
+      14298 Bank St, Ste 4<br>
+      Becker, MN 55308
+    </div>
+    <div><button class="copy-btn" type="button" id="copy-btn">Copy Address</button></div>
+
+    <h2 style="margin-top:3rem;">What to Include</h2>
+    <ul class="plain-list">
+      <li>The board or boards, each in its own antistatic bag</li>
+      <li>A note with your name, company, quote number and board IDs</li>
+      <li>Cables, fixtures or a known-good unit if they were part of the quote</li>
+    </ul>
+
+    <h2 style="margin-top:3rem;">Return Shipping</h2>
+    <p style="color:var(--text-dim); font-size:0.9rem;">Return shipping is agreed on in your quote. Boards go back once the work is done and the report is delivered.</p>
+
+    <p style="margin-top:2rem;">
+      <a class="btn btn--solid" href="/#contact">Request a Quote</a>
+    </p>
+  </section>
+
+  <footer>
+    &copy; 2026 J-TECH LABWORKS &nbsp;&middot;&nbsp;
+    <a href="/">Home</a> &nbsp;&middot;&nbsp;
+    <a href="mailto:janderson@jtechlabworks.com">janderson@jtechlabworks.com</a> &nbsp;|&nbsp; 612-227-0195
+  </footer>
+
+  <script>
+    document.getElementById('copy-btn').addEventListener('click', function () {
+      var text = document.getElementById('ship-address').innerText.trim();
+      var btn = this;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = 'Copy Address'; }, 2000);
+        }, function () {});
+      }
+      try { gtag('event', 'ship_address_copy'); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
